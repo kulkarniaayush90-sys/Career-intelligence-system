@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Intelligence System</title>
+    <style>
+        :root {
+            --bg: #eef2f6;
+            --panel: #ffffff;
+            --panel-soft: #f8fafc;
+            --text: #16202f;
+            --muted: #5f6b7a;
+            --border: #d7dee7;
+            --primary: #1f4b99;
+            --primary-soft: #dbe6fb;
+            --success: #11645b;
+            --success-soft: #d7f4ef;
+            --warning: #9a5c12;
+            --warning-soft: #fff1d6;
+            --shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(31, 75, 153, 0.11), transparent 26%),
+                radial-gradient(circle at top right, rgba(17, 100, 91, 0.09), transparent 22%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 32px 20px 40px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 22px;
+        }
+
+        h1, h2 {
+            color: var(--text);
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.22rem;
+            margin-bottom: 14px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-visual {
+            border-radius: 22px;
+            background: linear-gradient(180deg, #10264d 0%, #1b3d77 100%);
+            padding: 20px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            min-height: 290px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            inset: auto -40px -50px auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            inset: 30px auto auto -55px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .visual-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 14px;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .visual-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .visual-card.small {
+            display: grid;
+            align-items: end;
+        }
+
+        .mini-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .mini-stat span:first-child {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.85rem;
+        }
+
+        .mini-stat strong {
+            font-size: 1.2rem;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1.45fr 0.9fr auto;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        input[type="text"] {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            background: #ffffff;
+        }
+
+        select {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            background: #ffffff;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, #173c7e 100%);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+            box-shadow: 0 14px 24px rgba(31, 75, 153, 0.22);
+        }
+
+        .card {
+            margin-top: 22px;
+            padding: 24px;
+            border-radius: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-box {
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            background: var(--panel-soft);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .match-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .skill-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skill-cards li {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 14px 12px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .skill-name {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .skill-count {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .percent-line {
+            margin-top: 10px;
+            height: 8px;
+            border-radius: 999px;
+            background: #e9edf4;
+            overflow: hidden;
+        }
+
+        .percent-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1f4b99 0%, #4f7edc 100%);
+        }
+
+        .percent-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .highlight-list li {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+        }
+
+        .highlight-box {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .highlight-box.match {
+            background: var(--primary-soft);
+            border-color: #bfdbfe;
+        }
+
+        .highlight-box.missing {
+            background: var(--warning-soft);
+            border-color: #fde68a;
+        }
+
+        .highlight-box.recommend {
+            background: var(--success-soft);
+            border-color: #99f6e4;
+        }
+
+        .emphasis {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(31, 75, 153, 0.10);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .muted-note {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .company-strip {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .chip {
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #edf2f7;
+            color: #415062;
+            font-size: 0.9rem;
+            border: 1px solid #dde4ec;
+        }
+
+        .kpi-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-badge {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #edf6ff;
+            color: #1f4b99;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #3730a3;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .hero,
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-copy">
+                <span class="emphasis">Career Intelligence</span>
+                <h1>Career Intelligence System</h1>
+                <p>Analyze skills, identify market demand, and surface roles that match your experience level with a clean executive dashboard.</p>
+
+                <form method="POST">
+                    <input
+                        type="text"
+                        name="skills"
+                        placeholder="Example: python, sql, excel"
+                        value="{{ user_input }}"
+                    >
+                    <select name="experience" required>
+                        <option value="Level-1" {% if experience == "Level-1" or not experience %}selected{% endif %}>Fresher</option>
+                        <option value="Level-2" {% if experience == "Level-2" %}selected{% endif %}>2-3 Years</option>
+                        <option value="Level-3" {% if experience == "Level-3" %}selected{% endif %}>4+ Years</option>
+                    </select>
+                    <button type="submit">Analyze Skills</button>
+                </form>
+
+                <div class="company-strip">
+                    <span class="chip">Market demand</span>
+                    <span class="chip">Skill gap analysis</span>
+                    <span class="chip">Role matching</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-title">Workforce snapshot</div>
+                <div class="visual-grid">
+                    <div class="visual-card">
+                        <svg viewBox="0 0 360 220" width="100%" height="220" role="img" aria-label="Job market trend illustration">
+                            <rect x="0" y="0" width="360" height="220" rx="18" fill="rgba(255,255,255,0.04)"></rect>
+                            <circle cx="56" cy="44" r="14" fill="rgba(255,255,255,0.22)"></circle>
+                            <circle cx="300" cy="42" r="12" fill="rgba(255,255,255,0.14)"></circle>
+                            <path d="M36 172 L92 132 L148 142 L206 98 L252 112 L308 72" fill="none" stroke="#7fb0ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M36 172 L92 132 L148 142 L206 98 L252 112 L308 72 L308 190 L36 190 Z" fill="rgba(127,176,255,0.12)"></path>
+                            <rect x="40" y="184" width="280" height="10" rx="5" fill="rgba(255,255,255,0.14)"></rect>
+                        </svg>
+                    </div>
+                    <div class="visual-card small">
+                        <svg viewBox="0 0 220 150" width="100%" height="150" role="img" aria-label="Hiring dashboard illustration">
+                            <rect x="12" y="16" width="196" height="118" rx="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"></rect>
+                            <rect x="30" y="38" width="74" height="16" rx="8" fill="#7fb0ff"></rect>
+                            <rect x="30" y="66" width="132" height="10" rx="5" fill="rgba(255,255,255,0.20)"></rect>
+                            <rect x="30" y="88" width="108" height="10" rx="5" fill="rgba(255,255,255,0.16)"></rect>
+                            <rect x="30" y="110" width="92" height="10" rx="5" fill="rgba(255,255,255,0.12)"></rect>
+                            <circle cx="176" cy="78" r="26" fill="rgba(255,255,255,0.10)"></circle>
+                            <path d="M168 78 L174 84 L186 68" stroke="#d9f4ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                        </svg>
+                        <div class="mini-stat">
+                            <span>Hiring signal</span>
+                            <strong>Business-ready insights</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if error %}
+            <div class="card error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="kpi-title">
+                <h2>Top In-Demand Skills</h2>
+                <span class="kpi-badge">Demand share</span>
+            </div>
+            <ul class="skill-cards">
+                {% for item in top_skill_cards %}
+                    <li>
+                        <span class="skill-name">{{ item.skill.title() }}</span>
+                        <span class="skill-count">{{ item.frequency }} mentions</span>
+                        <span class="percent-tag">{{ item.percentage }}%</span>
+                        <div class="percent-line">
+                            <div class="percent-fill" style="width: {{ item.percentage }}%;"></div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% if job_recommendations %}
+            <div class="card">
+                <div class="kpi-title">
+                    <h2>Skill Gap Suggestions</h2>
+                    <span class="kpi-badge">Role fit</span>
+                </div>
+                <ul class="highlight-list">
+                    {% for recommendation in job_recommendations %}
+                        <li class="highlight-box recommend">{{ recommendation }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="kpi-title">
+                <h2>Recommended Jobs</h2>
+                <span class="kpi-badge">Matched roles</span>
+            </div>
+            {% if jobs %} 
+                <ul class="highlight-list">
+                    {% for job in jobs %}
+                        <li class="highlight-box">
+                            <strong>{{ job.title }}</strong> -
+                            <span class="tag">Match: {{ job.score }}</span><br>
+                            {% if job.link %}
+                                <a href="{{ job.link }}" target="_blank">Apply</a>
+                            {% else %}
+                                <span class="muted-note">Apply link not available</span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted-note">No matching jobs found</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Live Jobs (Scraped)</h2>
+
+            {% if live_jobs %}
+                <ul class="highlight-list">
+                    {% for job in live_jobs %}
+                        <li class="highlight-box">
+                            <strong>{{ job.title }}</strong><br>
+                            <span>Company: {{ job.company }}</span><br>
+                            <span>Location: {{ job.location }}</span><br>
+                            <a href="{{ job.link }}" target="_blank">Apply</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted-note">No live jobs found</p>
+            {% endif %}
+        </div>
+
+        {% if top_skills_img %}
+            <div class="card">
+                <div class="kpi-title">
+                    <h2>Top Skills Chart</h2>
+                    <span class="kpi-badge">Chart view</span>
+                </div>
+                <img src="{{ top_skills_img }}" alt="Top skills chart" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border);">
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
